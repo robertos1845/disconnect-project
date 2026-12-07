@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An evidence-informed awareness project about attention-driven social media design, young people's well-being, and making room for life beyond the scroll.">
+<title>Disconnect — The Cost of the Endless Scroll</title>
+<style>
+:root{--bg:#080a0e;--panel:#11151d;--panel2:#171d27;--text:#f4f6fb;--muted:#b6c0cf;--red:#ff3448;--cyan:#7bdcff;--line:#293241;--gold:#ffc878}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.65}a{color:var(--cyan)}a:hover{color:#fff}button,input{font:inherit}.wrap{width:min(1120px,92%);margin:auto}.skip{position:absolute;left:-9999px}.skip:focus{left:1rem;top:1rem;background:#fff;color:#000;padding:.7rem;z-index:99}
+header{position:sticky;top:0;z-index:20;background:rgba(8,10,14,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}nav{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:1rem}.brand{font-weight:900;letter-spacing:-.04em;font-size:1.25rem;text-decoration:none;color:#fff}.brand span{color:var(--red)}.navlinks{display:flex;gap:1.1rem;align-items:center}.navlinks a{font-size:.9rem;text-decoration:none;color:var(--muted)}.navlinks a:hover{color:white}.menu{display:none;background:transparent;color:#fff;border:1px solid var(--line);border-radius:8px;padding:.4rem .7rem}
+.hero{position:relative;overflow:hidden;padding:clamp(4rem,9vw,8rem) 0 5rem;background:radial-gradient(ellipse at 75% 20%,rgba(0,116,190,.22),transparent 38%),radial-gradient(ellipse at 8% 45%,rgba(255,52,72,.13),transparent 35%),linear-gradient(135deg,#090b10,#0c111b 65%,#080a0e)}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,10,14,.15),transparent 70%);pointer-events:none}.hero-inner{position:relative;z-index:1;max-width:850px}.eyebrow{color:var(--red);font-size:.78rem;font-weight:850;text-transform:uppercase;letter-spacing:.2em}.hero h1{font-size:clamp(2.8rem,7.5vw,6.5rem);line-height:.99;letter-spacing:-.065em;margin:.8rem 0 1.3rem;max-width:950px}.hero h1 em{font-style:normal;color:var(--red)}.lead{font-size:clamp(1.08rem,2.1vw,1.35rem);color:#d1d8e2;max-width:680px}.actions{display:flex;gap:.8rem;flex-wrap:wrap;margin:2rem 0}.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:.78rem 1.15rem;border:1px solid var(--red);background:var(--red);color:#080a0e;text-decoration:none;font-weight:850;cursor:pointer}.btn.secondary{background:transparent;color:white;border-color:#697487}.btn:hover{transform:translateY(-1px);filter:brightness(1.08)}.statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:3rem}.stat{border-top:2px solid var(--red);padding:1rem 0}.stat strong{display:block;font-size:clamp(1.7rem,4vw,2.7rem);letter-spacing:-.05em;line-height:1.2}.stat span{display:block;color:var(--muted);font-size:.88rem}
+section{padding:5rem 0}.section-head{max-width:760px;margin-bottom:2rem}.section-head h2{font-size:clamp(2rem,5vw,3.8rem);line-height:1.05;letter-spacing:-.05em;margin:.4rem 0 1rem}.section-head p{color:var(--muted);font-size:1.08rem}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}.card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:1.35rem}.card .num{color:var(--red);font-weight:900;letter-spacing:.12em;font-size:.8rem}.card h3{margin:.5rem 0;font-size:1.3rem}.card p{color:var(--muted);margin:.35rem 0}.pill{display:inline-block;border:1px solid #3a4658;border-radius:999px;padding:.2rem .6rem;font-size:.75rem;color:#dce5f1;margin:.2rem .2rem 0 0}
+.darkband{background:#0e1219;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.two{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start}.quote{font-size:clamp(1.8rem,4vw,3.3rem);font-weight:850;line-height:1.13;letter-spacing:-.045em}.quote span{color:var(--red)}.small{font-size:.85rem;color:var(--muted)}
+.chartbox{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:1.5rem}.barrow{margin:1rem 0}.barlabel{display:flex;justify-content:space-between;gap:1rem;font-size:.9rem}.bar{height:10px;background:#252d39;border-radius:99px;overflow:hidden;margin-top:.4rem}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--red),#ff9c70);border-radius:99px}
+.calculator{background:linear-gradient(135deg,#171d27,#10131a);border:1px solid #354052;border-radius:20px;padding:clamp(1.2rem,4vw,2rem)}.formrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.field label{display:block;font-weight:750;margin-bottom:.35rem}.field input{width:100%;background:#080a0e;border:1px solid #4a5668;border-radius:10px;padding:.75rem;color:#fff}.result{margin-top:1.2rem;padding:1.2rem;background:#080a0e;border-radius:12px;border-left:4px solid var(--red)}.result strong{font-size:1.8rem;color:var(--gold)}.result p{margin:.3rem 0;color:var(--muted)}
+.checklist{list-style:none;padding:0;margin:0}.checklist li{padding:.8rem 0;border-bottom:1px solid var(--line);display:flex;gap:.7rem;align-items:flex-start}.checklist input{margin-top:.45rem;accent-color:var(--red);width:18px;height:18px;flex:none}.reflection{margin-top:1.3rem;background:#10151d;border:1px solid var(--line);padding:1rem;border-radius:12px}.reflection textarea{width:100%;min-height:100px;resize:vertical;background:#080a0e;border:1px solid #3c485a;color:#fff;border-radius:8px;padding:.8rem}
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1rem;margin:.7rem 0}summary{font-weight:800;cursor:pointer}details p{color:var(--muted)}.sources{padding-left:1.2rem}.sources li{margin:1rem 0;color:var(--muted)}.sources strong{color:#fff}footer{padding:2.5rem 0;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}.footrow{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}.notice{font-size:.85rem;color:var(--muted);border-left:3px solid var(--cyan);padding:.7rem 1rem;background:#0d1720}
+@media(max-width:760px){.navlinks{display:none;position:absolute;top:69px;left:0;right:0;background:#080a0e;padding:1rem 4%;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.navlinks.open{display:flex}.menu{display:block}.grid{grid-template-columns:1fr}.two{grid-template-columns:1fr}.statrow{grid-template-columns:1fr;gap:.2rem}.stat{padding:.7rem 0}.formrow{grid-template-columns:1fr}section{padding:3.5rem 0}.hero{padding:4rem 0 3rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap"><nav aria-label="Main navigation">
+<a class="brand" href="#home">DIS<span>CONNECT</span></a>
+<button class="menu" id="menu" aria-expanded="false" aria-controls="navlinks">Menu ☰</button>
+<div class="navlinks" id="navlinks"><a href="#design">The Design</a><a href="#young-people">Young People</a><a href="#time">Time Calculator</a><a href="#solutions">Take Action</a><a href="#sources">Sources</a></div>
+</nav></div></header>
+<main id="main">
+<section class="hero" id="home"><div class="wrap"><div class="hero-inner">
+<div class="eyebrow">Attention is valuable. Your time is, too.</div>
+<h1>Social media isn't just what you see.<br>It's <em>how it keeps you.</em></h1>
+<p class="lead">Infinite feeds, autoplay, notifications, and personalized recommendations can make it easy to stay longer than you planned. What happens when the scroll starts taking time from sleep, school, relationships, and the world right in front of us?</p>
+<div class="actions"><a class="btn" href="#design">Explore the design ↓</a><a class="btn secondary" href="#time">Calculate your time</a></div>
+<div class="statrow">
+<div class="stat"><strong>Nearly 1 in 2</strong><span>U.S. teens said they were online “almost constantly” in Pew's 2024 survey.</span></div>
+<div class="stat"><strong>45%</strong><span>of teens said they spent too much time on social media in a 2024 survey.</span></div>
+<div class="stat"><strong>Not one-size-fits-all</strong><span>Experiences differ; social media can support connection as well as create risks.</span></div>
+</div><p class="small">Sources: Pew Research Center, 2024 and 2025. Survey findings are self-reported and do not prove that social media alone causes harm.</p>
+</div></div></section>
+
+<section id="design"><div class="wrap"><div class="section-head"><div class="eyebrow">01 / The attention loop</div><h2>Designed to keep the next tap close.</h2><p>Many apps compete for attention using features that reduce stopping points and make new content easy to access. These features are not proof that every platform intends to cause addiction, but they can make it harder for some people to disengage.</p></div>
+<div class="grid">
+<article class="card"><div class="num">DESIGN PATTERN 01</div><h3>Infinite scroll</h3><p>When a feed has no natural ending, you don't get the same clear “I'm finished” cue that a final page or episode provides.</p><span class="pill">Fewer stopping cues</span></article>
+<article class="card"><div class="num">DESIGN PATTERN 02</div><h3>Notifications & social rewards</h3><p>Likes, messages, and alerts can prompt people to check repeatedly—especially when they worry they might miss something important.</p><span class="pill">Frequent checking</span></article>
+<article class="card"><div class="num">DESIGN PATTERN 03</div><h3>Personalized recommendations</h3><p>Recommendation systems select content based on signals about what people watch or engage with. A relevant feed can be useful, but it can also keep offering another item.</p><span class="pill">Personalized feed</span></article>
+</div>
+<div class="notice" style="margin-top:1.2rem"><strong>Think critically:</strong> “Addictive by design” is a useful advocacy phrase, but it is not a clinical diagnosis. The more precise question is whether particular features encourage compulsive use, reduce user control, or displace activities people value.</div>
+</div></section>
+
+<section class="darkband" id="young-people"><div class="wrap"><div class="two">
+<div><div class="eyebrow">02 / Young people</div><h2 style="font-size:clamp(2rem,5vw,3.4rem);line-height:1.08;letter-spacing:-.05em">Growing up online comes with real trade-offs.</h2>
+<p style="color:var(--muted)">Social media can help young people find community, express themselves, and maintain friendships. It can also expose them to cyberbullying, social comparison, harmful content, sleep disruption, and pressure to stay available.</p>
+<p style="color:var(--muted)">Researchers caution against one simple explanation: outcomes vary by person, platform, content, context, and how the technology is used. The goal is not to blame kids for being online; it is to give them support and make digital spaces safer.</p>
+<div class="actions"><a class="btn secondary" href="#sources">Read the research</a></div></div>
+<div class="chartbox"><h3>What teens reported</h3><p class="small">Pew Research Center survey of U.S. teens ages 13–17, conducted Sept. 18–Oct. 10, 2024.</p>
+<div class="barrow"><div class="barlabel"><span>Online almost constantly</span><strong>46%</strong></div><div class="bar"><i style="width:46%"></i></div></div>
+<div class="barrow"><div class="barlabel"><span>Say they spend too much time on social media</span><strong>45%</strong></div><div class="bar"><i style="width:45%"></i></div></div>
+<p class="small">The 46% figure describes general internet use; the 45% figure comes from Pew's 2025 report asking teens about social media use in 2024. They measure different things and should not be treated as the same statistic.</p>
+</div>
+</div></div></section>
+
+<section id="time"><div class="wrap"><div class="section-head"><div class="eyebrow">03 / The time cost</div><h2>How much life fits inside “just five more minutes”?</h2><p>Use this calculator to estimate how much time your current daily social-media use adds up to. It is an estimate, not a judgment about whether your use is good or bad.</p></div>
+<div class="calculator"><div class="formrow">
+<div class="field"><label for="hours">Hours per day</label><input type="number" min="0" max="23" step="1" id="hours" value="2"></div>
+<div class="field"><label for="minutes">Extra minutes per day</label><input type="number" min="0" max="59" step="1" id="minutes" value="30"></div>
+</div><div class="result" aria-live="polite"><p>At this pace, that's approximately</p><strong id="weekly">17.5 hours each week</strong><p id="yearly">About 38.0 full 24-hour days across a year.</p><p class="small">A “day” here means 24 hours of accumulated time, not a full calendar day awake.</p></div></div>
+<div class="two" style="margin-top:2rem"><div><h3>The opportunity-cost question</h3><p style="color:var(--muted)">Time spent online is not automatically wasted. The useful question is: <em>what would you choose to do with some of that time if the app wasn't making the next video effortless?</em></p></div><div class="card"><h3>Picture a week</h3><p>17.5 hours could be divided among sleep, exercise, learning a skill, seeing friends, helping family, or simply resting without a feed demanding attention. The point is to make the trade-off visible and intentional.</p></div></div>
+</div></section>
+
+<section class="darkband" id="solutions"><div class="wrap"><div class="section-head"><div class="eyebrow">04 / Take back control</div><h2>Small changes. More deliberate choices.</h2><p>No single solution fits everyone. Choose a few realistic experiments and notice whether they improve your sleep, focus, mood, or time with other people.</p></div>
+<div class="grid">
+<div class="card"><h3>For individuals</h3><ul class="checklist"><li><input type="checkbox"><span>Turn off nonessential notifications.</span></li><li><input type="checkbox"><span>Set a stopping time or app limit.</span></li><li><input type="checkbox"><span>Keep the phone away during meals, study, and bedtime.</span></li><li><input type="checkbox"><span>Unfollow accounts that leave you feeling worse.</span></li></ul></div>
+<div class="card"><h3>For families & schools</h3><ul class="checklist"><li><input type="checkbox"><span>Discuss online experiences without shaming or assuming.</span></li><li><input type="checkbox"><span>Create shared phone-free times and places.</span></li><li><input type="checkbox"><span>Teach recommendation literacy, privacy, and reporting tools.</span></li><li><input type="checkbox"><span>Make room for sleep, play, clubs, and in-person connection.</span></li></ul></div>
+<div class="card"><h3>For platforms & policymakers</h3><ul class="checklist"><li><input type="checkbox"><span>Offer clear, usable controls over recommendations and notifications.</span></li><li><input type="checkbox"><span>Design age-appropriate defaults and stronger privacy protections.</span></li><li><input type="checkbox"><span>Support independent research and transparent safety reporting.</span></li><li><input type="checkbox"><span>Evaluate safety changes, not just time-on-platform metrics.</span></li></ul></div>
+</div>
+<div class="reflection"><h3>Your 24-hour experiment</h3><p>Choose one change to try for the next day. What do you want to make more room for?</p><textarea id="plan" placeholder="Example: I'll leave my phone outside my room while I sleep, and call a friend after class."></textarea><div class="actions"><button class="btn" id="savePlan" type="button">Show my commitment</button><button class="btn secondary" id="clearPlan" type="button">Clear</button></div><p id="planOutput" aria-live="polite" class="small"></p><p class="small">This activity does not send or save your response to a server; it stays in this page while it is open.</p></div>
+</div></section>
+
+<section id="perspectives"><div class="wrap"><div class="section-head"><div class="eyebrow">05 / More than one perspective</div><h2>The question isn't simply “social media: good or bad?”</h2><p>A strong response considers both the benefits people value and the harms that need attention.</p></div>
+<details><summary>Why people value social media</summary><p>It can maintain friendships across distance, help people find support communities, provide creative outlets, and spread useful information. For some isolated or marginalized young people, online communities can be especially meaningful.</p></details>
+<details><summary>Why critics are concerned</summary><p>Engagement-driven features may encourage repeated checking; some content can intensify social comparison or expose users to harassment; and heavy use can displace sleep, schoolwork, exercise, or face-to-face interaction. The strength and direction of effects vary across studies and users.</p></details>
+<details><summary>What evidence can and cannot tell us</summary><p>Surveys show patterns and self-reported experiences, but do not by themselves establish causation. Researchers must account for factors such as prior mental health, family context, offline stressors, platform differences, and the type of content viewed. Strong policy should be informed by better data and independent evaluation.</p></details>
+</div></section>
+
+<section class="darkband" id="sources"><div class="wrap"><div class="section-head"><div class="eyebrow">Research & references</div><h2>Follow the evidence.</h2><p>These sources offer different kinds of evidence, from a national survey to a major scientific consensus report. Review the original sources for details, methods, and limitations.</p></div>
+<ol class="sources">
+<li><strong>Pew Research Center. (2024).</strong> <a href="https://www.pewresearch.org/internet/2024/12/12/teens-social-media-and-technology-2024/" target="_blank" rel="noopener">Teens, Social Media and Technology 2024.</a> Survey data on teen platform use and how often teens say they are online.</li>
+<li><strong>Pew Research Center. (2025).</strong> <a href="https://www.pewresearch.org/internet/2025/04/22/teens-social-media-and-mental-health/" target="_blank" rel="noopener">Social Media and Teens’ Mental Health: What Teens and Their Parents Say.</a> Reports teens' perspectives, including how many say they spend too much time on social media.</li>
+<li><strong>National Academies of Sciences, Engineering, and Medicine. (2024).</strong> <a href="https://doi.org/10.17226/27396" target="_blank" rel="noopener">Social Media and Adolescent Health.</a> Consensus study examining the research, platform design, potential benefits and harms, and recommendations.</li>
+<li><strong>U.S. Surgeon General. (2023).</strong> <a href="https://www.hhs.gov/surgeongeneral/priorities/youth-mental-health/social-media/index.html" target="_blank" rel="noopener">Social Media and Youth Mental Health.</a> Public-health advisory describing potential risks and areas where more evidence is needed.</li>
+<li><strong>American Psychological Association. (2023).</strong> <a href="https://www.apa.org/topics/social-media-internet/health-advisory-adolescent-social-media-use" target="_blank" rel="noopener">Health Advisory on Social Media Use in Adolescence.</a> Recommendations emphasizing development, media literacy, monitoring, and individual differences.</li>
+</ol>
+<div class="notice"><strong>Research note:</strong> This site is an educational awareness project, not medical advice. It does not claim that all social media use is harmful or that a single feature causes a specific mental-health outcome.</div>
+</div></section>
+</main>
+<footer><div class="wrap footrow"><span><strong>DISCONNECT</strong> — The Cost of the Endless Scroll</span><span>Educational class-project prototype · Sources linked above</span></div></footer>
+<script>
+const menu=document.getElementById('menu'), nav=document.getElementById('navlinks');
+menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');}));
+const hours=document.getElementById('hours'), minutes=document.getElementById('minutes');
+function calc(){let h=Math.max(0,Math.min(23,Number(hours.value)||0)),m=Math.max(0,Math.min(59,Number(minutes.value)||0));let daily=h*60+m;let weekly=daily*7/60;let annual=daily*365/(60*24);document.getElementById('weekly').textContent=weekly.toFixed(1)+' hours each week';document.getElementById('yearly').textContent='About '+annual.toFixed(1)+' full 24-hour days across a year.';}
+hours.addEventListener('input',calc);minutes.addEventListener('input',calc);calc();
+document.getElementById('savePlan').addEventListener('click',()=>{const v=document.getElementById('plan').value.trim();document.getElementById('planOutput').textContent=v?'My 24-hour experiment: '+v:'Write one small change you want to try first.';});
+document.getElementById('clearPlan').addEventListener('click',()=>{document.getElementById('plan').value='';document.getElementById('planOutput').textContent='';});
+</script>
+</body>
+</html>
